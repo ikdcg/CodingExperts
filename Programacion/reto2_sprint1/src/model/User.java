@@ -4,20 +4,16 @@ public class User {
 	// Atributos
 	private String name;
 	private String password;
-	private boolean admin;
+	private int instancia;
+	
+	private static int instancias = 0;	// Contador de cuantas veces se ha instanciado la clase
 	
 	// Constructor 1
 	public User(String name, String password) {
 		this.name = name;
 		this.password = password;
-		// Por defecto
-		this.admin = false;
-	}
-	// Constructor 2
-	public User(String name, String password, boolean admin) {
-		this.name = name;
-		this.password = password;
-		this.admin = admin;
+		instancias++;
+		this.instancia = instancias;
 	}
 	
 	// Getters & setters
@@ -37,21 +33,30 @@ public class User {
 		this.password = password;
 	}
 
-	public boolean isAdmin() {
-		return admin;
+	public int getInstancia() {
+		return instancia;
 	}
 
-	public void setAdmin(boolean admin) {
-		this.admin = admin;
+	public static int getInstancias() {
+		return instancias;
 	}
 
 	// Metodos y funciones
 	@Override
 	public String toString() {
-		String result = "Nombre: "+this.name
-				+"\nContraseña: "+this.password
-				+"\nEs adminstrador: "+this.admin;
+		String result = "Nombre: " + this.name +
+				"\nContraseña: " + this.password;
 		return result;
+	}
+	
+	@Override
+	public boolean equals(Object obj) {
+		User u = (User) obj;
+		if(this.name.equals(u.getName())) {
+			return true;
+		}else {
+			return false;
+		}
 	}
 	
 }

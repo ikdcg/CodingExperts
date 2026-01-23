@@ -5,18 +5,17 @@ public class Actividad {
 	private String nombre;
 	private boolean disponibilidad;
 	private String requisitos;
+	private int instancia;
+	
+	private static int instancias = 0;	// Contador de cuantas veces se ha instanciado la clase
 	
 	// Constructor 1
-	public Actividad(String nombre) {
-		super();
-		this.nombre = nombre;
-	}
-	// Constructor 2
 	public Actividad(String nombre, boolean disponibilidad, String requisitos) {
-		super();
 		this.nombre = nombre;
 		this.disponibilidad = disponibilidad;
 		this.requisitos = requisitos;
+		instancias++;
+		this.instancia = instancias;
 	}
 	
 	// Getters & setters
@@ -39,6 +38,14 @@ public class Actividad {
 		this.requisitos = requisitos;
 	}
 	
+	public int getInstancia() {
+		return instancia;
+	}
+
+	public static int getInstancias() {
+		return instancias;
+	}
+
 	// Metodos y funciones
 	@Override
 	public String toString() {
@@ -46,6 +53,16 @@ public class Actividad {
 				+"\nDisponible: "+this.disponibilidad
 				+"\nRequisitos: "+this.requisitos;
 		return result;
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		Actividad a = (Actividad) obj;
+		if(this.nombre.equals(a.getNombre())) {
+			return true;
+		} else {
+			return false;
+		}
 	}
 	
 }

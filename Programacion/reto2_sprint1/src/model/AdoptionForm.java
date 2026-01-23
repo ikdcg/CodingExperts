@@ -1,6 +1,6 @@
 package model;
 
-public class AdoptionForm {
+public class AdoptionForm{
 	// Atributos
 	private String name;
 	private String surname;
@@ -9,20 +9,11 @@ public class AdoptionForm {
 	private String address;
 	private String animalName;
 	private String reason;
+	private int instancia;	// El valor de esta instancia
+	
+	private static int instancias = 0;	// Contador de cuantas veces se ha instanciado la clase
 	
 	// Constructor 1
-	public AdoptionForm(String name, String surname, String email, int phoneNum, String address, String animalName) {
-		this.name = name;
-		this.surname = surname;
-		this.email = email;
-		this.phoneNum = phoneNum;
-		this.address = address;
-		this.animalName = animalName;
-		// Por defecto
-		this.reason = null;
-		
-	}
-	// Constructor 2
 	public AdoptionForm(String name, String surname, String email, int phoneNum, String address, String animalName, String reason) {
 		this.name = name;
 		this.surname = surname;
@@ -31,8 +22,10 @@ public class AdoptionForm {
 		this.address = address;
 		this.animalName = animalName;
 		this.reason = reason;
+		instancias++;
+		this.instancia = instancias;
 	}
-	
+
 	// Getters & setters
 	public String getName() {
 		return name;
@@ -62,18 +55,38 @@ public class AdoptionForm {
 		return reason;
 	}
 	
+	public static int getInstacias() {
+		return instancias;
+	}
+
+	public int getInstancia() {
+		return instancia;
+	}
+
 	// Metodos y funciones
 	@Override
 	public String toString() {
-		String result = "Nombre: "+this.name
-				+"\nApellido: "+this.surname
-				+"\nCorreo electrónico: "+this.email
-				+"\nTelefono: "+this.phoneNum
-				+"\nDirección: "+this.address
-				+"\nNombre de animal: "+this.animalName
-				+"\nRazon: "+this.reason;
+		String result = "Nombre: " + this.name
+				+"\nApellido: " + this.surname
+				+"\nCorreo electrónico: " + this.email
+				+"\nTelefono: " + this.phoneNum
+				+"\nDirección: " + this.address
+				+"\nNombre de animal: " + this.animalName
+				+"\nRazon: " + this.reason;
 		return result;
 	}
+
+	@Override
+	public boolean equals(Object obj) {
+		AdoptionForm aF = (AdoptionForm) obj;
+		if(this.instancia == aF.getInstancia()) {
+			return true;
+		} else {
+			return false;
+		}
+	}
+	
+	
 	
 }
 
