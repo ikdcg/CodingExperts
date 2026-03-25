@@ -2,21 +2,19 @@ package model;
 
 public class Donacion {
 	// Atributos
-	private static int instancias = 0;
-	private int instancia;
+	private int id;
 	private double valor;	// Valor en EUR
 	private String nombre;
 	private String mensaje;
 	private String metodoPago;
 
 	// Constructor 1
-	public Donacion(double valor, String nombre, String mensaje, String metodoPago) {
+	public Donacion(int id, double valor, String nombre, String mensaje, String metodoPago) {
 		this.valor = valor;
 		this.nombre = nombre;
 		this.mensaje = mensaje;
 		this.metodoPago = metodoPago;
-		instancias++;
-		this.instancia = instancias;
+		this.id = id;
 	}
 
 	// Getters & setters
@@ -52,12 +50,12 @@ public class Donacion {
 		this.metodoPago = metodoPago;
 	}
 
-	public int getInstancia() {
-		return instancia;
+	public int getId() {
+		return id;
 	}
-
-	public static int getInstancias() {
-		return instancias;
+	
+	public void setId(int id) {
+		this.id = id;
 	}
 
 	// Metodos
@@ -65,13 +63,13 @@ public class Donacion {
 	public boolean equals(Object obj) {
 		Donacion d = (Donacion) obj;
 		
-		if(this.instancia == d.getInstancia()) return true;
+		if(this.id == d.getId()) return true;
 		return false;
 	}
 
 	@Override
 	public String toString() {
-		String result = "ID: " + this.instancia
+		String result = "ID: " + this.id
 				+"\nIngreso: " + this.valor + "€"
 				+"\nNombre: " + this.nombre
 				+"\nMensaje: " + this.mensaje
