@@ -2,37 +2,34 @@ package model;
 
 public class Usuario {
 	// Atributos
-	private static int instancias = 0;	// Contador de cuantas veces se ha instanciado la clase
-	private int instancia;
+	private int id;
 	private String nombre;
 	private String contrasenia;
 	private boolean admin;
 	
-
-	// Constructor 1
-	public Usuario(String nombre, String contrasenia) {
-		instancias++;
-		this.instancia = instancias;
+	// Constructor
+	public Usuario(int id, String nombre, String contrasenia, boolean admin) {
+		this.id = id;
 		this.nombre = nombre;
 		this.contrasenia = contrasenia;
-		this.admin = false;
+		this.admin = admin;
+	}
+	
+	// Getters & setters
+	public int getId() {
+		return id;
 	}
 
-	// Getters & setters
-	public int getInstancia() {
-		return instancia;
+	public void setId(int id) {
+		this.id = id;
 	}
-	
-	public static int getInstancias() {
-		return instancias;
-	}
-	
+
 	public String getNombre() {
 		return nombre;
 	}
 
 	public void setNombre(String nombre) {
-		this.nombre = nombre;
+		this.nombre = nombre;		
 	}
 
 	public String getContrasenia() {
@@ -55,14 +52,16 @@ public class Usuario {
 	@Override
 	public boolean equals(Object obj) {
 		Usuario u = (Usuario) obj;
-		if(this.nombre.equals(u.getNombre())) return true;
+		try {
+			if(this.id == u.getId()) return true;
+		} catch (java.lang.NullPointerException e) {} // Devuelve false si u es nulo
 		return false;
 	}
 
 	@Override
 	public String toString() {
-		String result = "Nombre: \" + this.nombre"
-				+"\nInstancia: " + this.instancia
+		String result = "Nombre: \"" + this.nombre
+				+"\nInstancia: " + this.id
 				+"\nAdmin: " + this.admin;
 		return result;
 	}

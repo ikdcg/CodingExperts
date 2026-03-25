@@ -4,31 +4,44 @@ import java.util.ArrayList;
 
 public class Animal {
 	// Atributos
-	private static int instancias = 0;	// Contador de cuantas veces se ha instanciado la clase
-	private int instancia;		
+	private int id;
 	private String nombre;
 	private int edad;
 	private String raza;
+	private double peso;
+	private boolean disp;
 	private ArrayList<Comida> comidas;
 	private ArrayList<String> caracteristicas;
 	private ArrayList<String> necesidadesEspeciales;
 	private HistorialMedico historialMedico;
-
+	
 	// Constructor 1
-	public Animal(String nombre, int edad, ArrayList<Comida> comidas, ArrayList<String> caracteristicas,
-			ArrayList<String> necesidadesEspeciales, String raza) {
-		instancias++;
-		this.instancia = instancias;
+	public Animal(int id, String nombre, int edad, String raza, double peso, boolean disp) {
+		super();
+		this.id = id;
 		this.nombre = nombre;
 		this.edad = edad;
 		this.raza = raza;
-		this.comidas = comidas;
-		this.caracteristicas = caracteristicas;
-		this.necesidadesEspeciales = necesidadesEspeciales;
-		this.historialMedico = new HistorialMedico(this, "Vacio");
+		this.peso = peso;	// kilos (K)
+		this.disp = disp;
+		this.comidas = new ArrayList<Comida>();
+		this.caracteristicas = new ArrayList<String>();
+		this.necesidadesEspeciales = new ArrayList<String>();
+		this.historialMedico = null;
 	}
+	
+	// Constructor 2
+	public Animal() {}
 
 	// Getters & setters
+	public int getId() {
+		return id;
+	}
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
 	public String getNombre() {
 		return nombre;
 	}
@@ -43,6 +56,30 @@ public class Animal {
 
 	public void setEdad(int edad) {
 		this.edad = edad;
+	}
+
+	public String getRaza() {
+		return raza;
+	}
+
+	public void setRaza(String raza) {
+		this.raza = raza;
+	}
+
+	public double getPeso() {
+		return peso;
+	}
+
+	public void setPeso(double peso) {
+		this.peso = peso;
+	}
+
+	public boolean isDisp() {
+		return disp;
+	}
+
+	public void setDisp(boolean disp) {
+		this.disp = disp;
 	}
 
 	public ArrayList<Comida> getComidas() {
@@ -77,37 +114,22 @@ public class Animal {
 		this.historialMedico = historialMedico;
 	}
 
-	public int getInstancia() {
-		return instancia;
-	}
-
-	public static int getInstancias() {
-		return instancias;
-	}
-
-	public String getRaza() {
-		return raza;
-	}
-
-	public void setRaza(String raza) {
-		this.raza = raza;
-	}
-
 	// Metodos
 	@Override
 	public boolean equals(Object obj) {
 		Animal a = (Animal) obj;
 		
-		if(this.instancia == a.getInstancia()) return true;
+		if(this.id == a.getId()) return true;
 		return false;
 	}
 
 	@Override
 	public String toString() {
-		String result = "ID: " + this.instancia
+		String result = "ID: " + this.id
 				+"\nNombre: " + this.nombre
 				+"\nEdad: " + this.edad
 				+"\nRaza: " + this.raza
+				+"\nPeso: " + this.peso + " K"
 				+"\nComidas:\n";
 		for (int i=0; i<this.comidas.size(); i++) {
 			result = result + " - " + this.comidas.get(i).getNombre() + "\n";
@@ -119,6 +141,12 @@ public class Animal {
 		result = result + "Necesidades especiales:\n";
 		for (int i=0; i<this.necesidadesEspeciales.size(); i++) {
 			result = result + " - " + this.necesidadesEspeciales.get(i) + "\n";
+		}
+		result = result + "Disponibilidad: ";
+		if(this.isDisp()) {
+			result = result + "Disponible \n";
+		} else {
+			result = result + "No disponible \n";
 		}
 		return result;
 	}

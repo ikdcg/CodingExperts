@@ -2,20 +2,26 @@ package model;
 
 public class RecursoEducativo {
 	// Atributos
-	private static int instancias = 0;
-	private int instancia;
+	private int id;
 	private String nombre;
 	private String contenido;
 
 	// Constructor 1
-	public RecursoEducativo(String nombre, String contenido) {
+	public RecursoEducativo(int id, String nombre, String contenido) {
+		this.id = id;
 		this.nombre = nombre;
 		this.contenido = contenido;
-		instancias++;
-		this.instancia = instancias;
 	}
 
 	// Getters & setters
+	public int getId() {
+		return id;
+	}
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
 	public String getNombre() {
 		return nombre;
 	}
@@ -32,26 +38,19 @@ public class RecursoEducativo {
 		this.contenido = contenido;
 	}
 
-	public int getInstancia() {
-		return instancia;
-	}
-
-	public static int getInstancias() {
-		return instancias;
-	}
-
 	// Metodos
 	@Override
 	public boolean equals(Object obj) {
 		RecursoEducativo rE = (RecursoEducativo) obj;
 		
-		if(this.instancia == rE.instancia) return true;
+		if(this.id == rE.id) return true;
 		return false;
 	}
 
+
 	@Override
 	public String toString() {
-		String result = "ID: " + this.instancia
+		String result = "ID: " + this.id
 				+"\nNombre: " + this.nombre
 				+"\nContenido: " + this.contenido;
 		return result;
